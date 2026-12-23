@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>빡침 격파</title>
+<meta name="claude:search" content="빡침 격파는 스트레스를 때려 부수는 브라우저 난투 액션 게임입니다. 주인공 셋 중 하나를 골라 학교 1반부터 4반까지 돌파하고, 교무실에서 랜덤으로 나오는 3페이즈 최종 보스와 싸웁니다. 굵은 잉크선의 만화풍 그래픽이며 beat em up, brawler, 벨트스크롤 액션이라고도 부릅니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv" aria-label="게임 화면"></canvas>
+
+<section id="title" class="layer">
+  <div class="poster">
+    <h1>빡침 격파</h1>
+    <p>오늘 나를 열받게 한 것을 적으세요. 그 이름을 달고 몰려옵니다.</p>
+    <form id="form">
+      <input id="stress" maxlength="40" autocomplete="off" placeholder="예: 숙제, 월요일, 수행평가" aria-label="스트레스 이름, 쉼표로 구분">
+      <button id="start" class="go">주인공 고르기</button>
+    </form>
+    <dl class="keys">
+      <div><dt>이동</dt><dd>방향키 / WASD</dd></div>
+      <div><dt>주먹</dt><dd>J · Z (연타)</dd></div>
+      <div><dt>발차기</dt><dd>K · X</dd></div>
+      <div><dt>회피</dt><dd>Space · L</dd></div>
+      <div><dt>필살기</dt><dd>I · C</dd></div>
+    </dl>
+    <p class="best" id="best"></p>
+  </div>
+</section>
+
+<section id="hero" class="layer mid" hidden>
+  <h2>누구로 싸울까?</h2>
+  <div id="heroes"></div>
+  <div class="row"><button id="back">뒤로</button></div>
+</section>
+
+<section id="pick" class="layer mid" hidden>
+  <h2>한 단계 더 세지기</h2>
+  <div id="cards"></div>
+</section>
+
+<section id="pause" class="layer mid" hidden>
+  <h2>잠깐 숨 고르기</h2>
+  <div class="row"><button id="resume" class="go">계속하기</button><button id="quit">처음으로</button></div>
+</section>
+
+<section id="over" class="layer mid" hidden>
+  <h2 id="overT">쓰러졌다</h2>
+  <dl id="stats"></dl>
+  <div class="row"><button id="retry" class="go" hidden>메카혜찬 재도전</button><button id="again" class="go">다시 붙기</button><button id="home">처음으로</button></div>
+</section>
+
+<div id="top">
+  <button id="bBlood" aria-pressed="true">피 켜짐</button>
+  <button id="bSnd" aria-pressed="true">소리 켜짐</button>
+  <button id="bPause" hidden>멈춤</button>
+</div>
+
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button data-k="rage" class="b4">필살</button>
+  <button data-k="dash" class="b3">회피</button>
+  <button data-k="kick" class="b2">발</button>
+  <button data-k="punch" class="b1">주먹</button>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/boss.js"></script>
+<script src="js/monk.js"></script>
+<script src="js/midboss.js"></script>
+<script src="js/glutton.js"></script>
+<script src="js/dragon.js"></script>
+<script src="js/blackhole.js"></script>
+<script src="js/upgrades.js"></script>
+<script src="js/heroes.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
